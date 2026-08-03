@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Enterprise Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ HEADER ============ -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <button class="app-header__back-btn" id="back-to-home-btn" type="button" aria-label="Back to Home" hidden>
+        <span class="app-header__back-icon" aria-hidden="true">&#8592;</span>
+        Back to Home
+      </button>
+      <h1 class="app-header__title">Gemini Enterprise Hub</h1>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ============ HOME GRID ============ -->
+    <section id="view-home" class="view view--active" data-view="home">
+      <div class="home-grid">
+        <button class="nav-card surface" type="button" data-goto="ideas">
+          <span class="nav-card__icon" aria-hidden="true">&#128161;</span>
+          <span class="nav-card__title">Pre-Adoption Ideas</span>
+          <span class="nav-card__desc">Share ideas for Gemini Enterprise before rollout.</span>
+        </button>
+        <button class="nav-card surface" type="button" data-goto="issues">
+          <span class="nav-card__icon" aria-hidden="true">&#9888;&#65039;</span>
+          <span class="nav-card__title">Issue Reporting</span>
+          <span class="nav-card__desc">Report problems encountered during adoption.</span>
+        </button>
+        <button class="nav-card surface" type="button" data-goto="forum">
+          <span class="nav-card__icon" aria-hidden="true">&#128172;</span>
+          <span class="nav-card__title">Community Forum</span>
+          <span class="nav-card__desc">Discuss and learn from colleagues.</span>
+        </button>
+        <button class="nav-card surface" type="button" data-goto="dashboard">
+          <span class="nav-card__icon" aria-hidden="true">&#128202;</span>
+          <span class="nav-card__title">Technical Dashboard</span>
+          <span class="nav-card__desc">View engagement metrics and trends.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ PRE-ADOPTION IDEAS ============ -->
+    <section id="view-ideas" class="view" data-view="ideas">
+      <div class="section-container surface">
+        <h2 class="section-container__title">Pre-Adoption Ideas</h2>
+        <p class="section-container__subtitle">Submit an idea for Gemini Enterprise ahead of adoption.</p>
+
+        <div id="idea-form-banner" class="form-banner" hidden></div>
+
+        <form id="idea-form" novalidate>
+          <div class="form-field">
+            <label for="idea-name">Name</label>
+            <input type="text" id="idea-name" name="name" maxlength="100" autocomplete="off" />
+          </div>
+          <div class="form-field">
+            <label for="idea-department">Department/Team Name</label>
+            <input type="text" id="idea-department" name="department" maxlength="100" autocomplete="off" />
+          </div>
+          <div class="form-field">
+            <label for="idea-details">Submission Details</label>
+            <textarea id="idea-details" name="details" maxlength="2000" rows="5"></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="idea-image">Attach an image (JPEG, PNG, GIF — max 5MB)</label>
+            <input type="file" id="idea-image" name="image" accept="image/jpeg,image/png,image/gif" />
+            <div id="idea-image-error" class="form-error" hidden></div>
+            <div id="idea-image-preview" class="image-preview" hidden></div>
+          </div>
+
+          <div class="form-field">
+            <label>Tags (up to 10)</label>
+            <div class="tag-pills" id="idea-tag-pills"></div>
+            <div class="tag-chips" id="idea-tag-chips"></div>
+            <div class="tag-custom-input">
+              <input type="text" id="idea-custom-tag" maxlength="30" placeholder="Add a custom tag" />
+              <button type="button" class="btn btn--secondary" id="idea-add-tag-btn">Add Tag</button>
+            </div>
+            <div id="idea-tag-error" class="form-error" hidden></div>
+          </div>
+
+          <div id="idea-form-error" class="form-error" hidden></div>
+
+          <button type="submit" class="btn btn--primary">Submit Idea</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ ISSUE REPORTING ============ -->
+    <section id="view-issues" class="view" data-view="issues">
+      <div class="section-container surface">
+        <h2 class="section-container__title">Issue Reporting</h2>
+        <p class="section-container__subtitle">Report an issue encountered while adopting Gemini Enterprise.</p>
+
+        <div id="issue-form-banner" class="form-banner" hidden></div>
+
+        <form id="issue-form" novalidate>
+          <div class="form-field">
+            <label for="issue-name">Name</label>
+            <input type="text" id="issue-name" name="name" maxlength="100" autocomplete="off" />
+          </div>
+          <div class="form-field">
+            <label for="issue-email">Email</label>
+            <input type="text" id="issue-email" name="email" maxlength="254" autocomplete="off" />
+          </div>
+          <div class="form-field">
+            <label for="issue-department">Department/Team Name</label>
+            <input type="text" id="issue-department" name="department" maxlength="100" autocomplete="off" />
+          </div>
+          <div class="form-field">
+            <label for="issue-description">Issue Description</label>
+            <textarea id="issue-description" name="description" maxlength="2000" rows="5"></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="issue-image">Attach an image (JPEG, PNG, GIF, WEBP — max 10MB)</label>
+            <input type="file" id="issue-image" name="image" accept="image/jpeg,image/png,image/gif,image/webp" />
+            <div id="issue-image-error" class="form-error" hidden></div>
+            <div id="issue-image-preview" class="image-preview" hidden></div>
+          </div>
+
+          <div class="form-field">
+            <label>Tags (up to 10)</label>
+            <div class="tag-pills" id="issue-tag-pills"></div>
+            <div class="tag-chips" id="issue-tag-chips"></div>
+            <div class="tag-custom-input">
+              <input type="text" id="issue-custom-tag" maxlength="30" placeholder="Add a custom tag" />
+              <button type="button" class="btn btn--secondary" id="issue-add-tag-btn">Add Tag</button>
+            </div>
+            <div id="issue-tag-error" class="form-error" hidden></div>
+          </div>
+
+          <div id="issue-form-error" class="form-error" hidden></div>
+
+          <button type="submit" class="btn btn--primary">Submit Issue</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ COMMUNITY FORUM ============ -->
+    <section id="view-forum" class="view" data-view="forum">
+      <div class="section-container surface">
+        <h2 class="section-container__title">Community Forum</h2>
+        <p class="section-container__subtitle">Start a discussion or browse what colleagues have shared.</p>
+
+        <div class="dashboard-panel surface" id="new-thread-panel">
+          <h3 class="dashboard-panel__title">Start a New Discussion</h3>
+          <div id="thread-form-error" class="form-error" hidden></div>
+          <form id="new-thread-form" novalidate>
+            <div class="form-field">
+              <label for="thread-name">Name</label>
+              <input type="text" id="thread-name" name="name" maxlength="100" autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label for="thread-department">Department/Team Name</label>
+              <input type="text" id="thread-department" name="department" maxlength="100" autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label for="thread-title">Discussion Title</label>
+              <input type="text" id="thread-title" name="title" maxlength="150" autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label for="thread-content">Content</label>
+              <textarea id="thread-content" name="content" maxlength="5000" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary">Post Thread</button>
+          </form>
+        </div>
+
+        <h3 class="section-container__subheading">Discussions</h3>
+        <div id="thread-feed" class="thread-feed"></div>
+      </div>
+    </section>
+
+    <!-- ============ TECHNICAL DASHBOARD ============ -->
+    <section id="view-dashboard" class="view" data-view="dashboard">
+      <div class="section-container surface">
+        <h2 class="section-container__title">Technical Dashboard</h2>
+        <p class="section-container__subtitle">Engagement metrics and trends across all submissions.</p>
+
+        <div class="metric-cards" id="metric-cards"></div>
+
+        <div class="dashboard-panel surface">
+          <h3 class="dashboard-panel__title">Top Tag Trends</h3>
+          <div id="tag-trend-chart-container" class="chart-container">
+            <canvas id="tag-trend-chart" height="260"></canvas>
+          </div>
+        </div>
+
+        <div class="dashboard-panel surface">
+          <h3 class="dashboard-panel__title">Submission WordCloud</h3>
+          <div id="word-cloud" class="word-cloud"></div>
+        </div>
+
+        <div class="dashboard-panel surface">
+          <h3 class="dashboard-panel__title">Recent Submissions</h3>
+          <div id="submissions-table-container"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

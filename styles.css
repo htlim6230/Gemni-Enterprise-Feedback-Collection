@@ -1,0 +1,552 @@
+/* =====================================================================
+   Gemini Enterprise Hub - styles.css
+   Sections: Reset & Tokens, Layout, Header, Home Grid, Surfaces/Ripple,
+             Forms, Tag Selector, Forum, Dashboard, Utilities
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. RESET & DESIGN TOKENS (Requirement 3)
+   --------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Typography (Req 3.1, 3.2) */
+  --font-family: "Roboto", Arial, Helvetica, sans-serif;
+
+  /* Google color palette (Req 3.3) - one defined shade each, used consistently */
+  --color-google-blue: #1A73E8;
+  --color-google-red: #D93025;
+  --color-google-yellow: #F9AB00;
+  --color-google-green: #1E8E3E;
+  --color-bg: #FFFFFF;
+  --color-border: #E0E0E0;
+  --color-text-primary: #202124;
+  --color-text-secondary: #5F6368;
+
+  /* Spacing scale, base unit 8px (Req 3.6) */
+  --space-unit: 8px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+
+  /* Corner radius / elevation (Req 3.4) */
+  --radius-card: 8px;
+  --elevation-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+  --elevation-2: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+
+  /* Ripple (Req 3.5) */
+  --ripple-duration: 300ms;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  background-color: #F6F8FA;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+  font-family: var(--font-family);
+}
+
+button, input, textarea, select {
+  font-family: var(--font-family);
+}
+
+/* ---------------------------------------------------------------------
+   2. LAYOUT / VIEW SWITCHING
+   --------------------------------------------------------------------- */
+.view {
+  display: none;
+}
+
+.view--active {
+  display: block;
+}
+
+.app-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-2) var(--space-4);
+}
+
+/* ---------------------------------------------------------------------
+   3. HEADER
+   --------------------------------------------------------------------- */
+.app-header {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-3);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-header__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.app-header__title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.app-header__back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-google-blue);
+  font-size: 14px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-header__back-btn:hover {
+  background-color: rgba(26, 115, 232, 0.08);
+}
+
+.app-header__back-icon {
+  font-size: 16px;
+}
+
+/* ---------------------------------------------------------------------
+   4. SURFACES + ELEVATION + RIPPLE (Req 3.4, 3.5)
+   --------------------------------------------------------------------- */
+.surface {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-1);
+}
+
+.surface:hover {
+  box-shadow: var(--elevation-2);
+}
+
+.ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.2);
+  transform: scale(0);
+  opacity: 0.6;
+  pointer-events: none;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  margin-top: -10px;
+  animation: ripple-effect var(--ripple-duration) ease-out;
+}
+
+@keyframes ripple-effect {
+  to {
+    transform: scale(12);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   5. HOME GRID
+   --------------------------------------------------------------------- */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  cursor: pointer;
+  text-align: left;
+  color: var(--color-text-primary);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 150ms ease;
+}
+
+.nav-card__icon {
+  font-size: 28px;
+}
+
+.nav-card__title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.nav-card__desc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+/* ---------------------------------------------------------------------
+   6. SECTION CONTAINERS
+   --------------------------------------------------------------------- */
+.section-container {
+  padding: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.section-container__title {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: var(--space-1);
+}
+
+.section-container__subtitle {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-3);
+}
+
+.section-container__subheading {
+  font-size: 16px;
+  font-weight: 500;
+  margin: var(--space-3) 0 var(--space-2);
+}
+
+/* ---------------------------------------------------------------------
+   7. FORMS
+   --------------------------------------------------------------------- */
+.form-field {
+  margin-bottom: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.form-field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.form-field input[type="text"],
+.form-field input[type="file"],
+.form-field textarea {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-1) var(--space-2);
+  font-size: 14px;
+  color: var(--color-text-primary);
+  resize: vertical;
+}
+
+.form-field input[type="text"]:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--color-google-blue);
+}
+
+.form-error {
+  color: var(--color-google-red);
+  font-size: 13px;
+  margin-top: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  background-color: rgba(217, 48, 37, 0.08);
+  border-radius: var(--radius-card);
+}
+
+.form-banner {
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
+  margin-bottom: var(--space-2);
+  background-color: rgba(30, 142, 62, 0.1);
+  color: var(--color-google-green);
+  font-weight: 500;
+}
+
+.image-preview {
+  margin-top: var(--space-1);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.btn {
+  border: none;
+  border-radius: var(--radius-card);
+  padding: var(--space-1) var(--space-3);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--primary {
+  background-color: var(--color-google-blue);
+  color: #FFFFFF;
+}
+
+.btn--primary:hover {
+  background-color: #1765CC;
+}
+
+.btn--secondary {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-google-blue);
+}
+
+.btn--secondary:hover {
+  background-color: rgba(26, 115, 232, 0.08);
+}
+
+/* ---------------------------------------------------------------------
+   8. TAG SELECTOR
+   --------------------------------------------------------------------- */
+.tag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.tag-pill {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: var(--space-1) var(--space-2);
+  font-size: 13px;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.tag-pill.is-selected {
+  background-color: var(--color-google-blue);
+  color: #FFFFFF;
+  border-color: var(--color-google-blue);
+}
+
+.tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background-color: rgba(26, 115, 232, 0.1);
+  color: var(--color-google-blue);
+  border-radius: 999px;
+  padding: 4px var(--space-2);
+  font-size: 13px;
+}
+
+.tag-chip__remove {
+  cursor: pointer;
+  font-weight: 700;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+  line-height: 1;
+}
+
+.tag-custom-input {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.tag-custom-input input {
+  flex: 1;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-1) var(--space-2);
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------------------
+   9. COMMUNITY FORUM
+   --------------------------------------------------------------------- */
+.dashboard-panel {
+  padding: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.dashboard-panel__title {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: var(--space-2);
+}
+
+.thread-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.thread-card {
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.thread-card__title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-google-blue);
+  margin-bottom: 4px;
+}
+
+.thread-card__meta {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-1);
+}
+
+.thread-card__preview {
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.reply-panel {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  cursor: default;
+}
+
+.reply-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.reply-item {
+  background-color: #F6F8FA;
+  border-radius: var(--radius-card);
+  padding: var(--space-1) var(--space-2);
+  font-size: 13px;
+}
+
+.reply-item__meta {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+.empty-state {
+  color: var(--color-text-secondary);
+  font-style: italic;
+  padding: var(--space-2) 0;
+}
+
+/* ---------------------------------------------------------------------
+   10. TECHNICAL DASHBOARD
+   --------------------------------------------------------------------- */
+.metric-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.metric-card {
+  padding: var(--space-3);
+  text-align: center;
+}
+
+.metric-card__label {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-1);
+}
+
+.metric-card__value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-google-blue);
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+}
+
+.word-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+}
+
+.word-cloud__term {
+  color: var(--color-google-blue);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.word-cloud__term:nth-child(4n+1) { color: var(--color-google-blue); }
+.word-cloud__term:nth-child(4n+2) { color: var(--color-google-red); }
+.word-cloud__term:nth-child(4n+3) { color: var(--color-google-green); }
+.word-cloud__term:nth-child(4n)   { color: var(--color-google-yellow); }
+
+table.submissions-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.submissions-table th,
+table.submissions-table td {
+  text-align: left;
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+table.submissions-table th {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 2px var(--space-1);
+  border-radius: var(--radius-card);
+  font-size: 12px;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.type-badge--idea {
+  background-color: var(--color-google-green);
+}
+
+.type-badge--issue {
+  background-color: var(--color-google-red);
+}
